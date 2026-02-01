@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eslab qolish sirlari - Mnemonika Kursi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --secondary: #2d6a4f;
+            --accent: #e63946;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --transition: all 0.3s ease;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.12);
+            --radius: 12px;
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 4rem;
+            --spacing-xl: 6rem;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-color: var(--light);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: var(--spacing-md);
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: var(--spacing-lg);
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        p {
+            margin-bottom: var(--spacing-sm);
+            font-size: 1.1rem;
+        }
+
+        section {
+            padding: var(--spacing-xl) 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 40px;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: #c1121f;
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background-color: #1b4332;
+        }
+
+        .card {
+            background: white;
+            border-radius: var(--radius);
+            padding: var(--spacing-md);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            height: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: var(--spacing-xl) 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero h1 {
+            color: white;
+            font-size: 4rem;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: var(--spacing-lg);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .records-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--spacing-sm);
+            max-width: 600px;
+            margin: var(--spacing-lg) auto;
+        }
+
+        .record-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: var(--spacing-sm);
+            border-radius: var(--radius);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .record-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent);
+            display: block;
+        }
+
+        /* Records Grid */
+        .records-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+        }
+
+        .record-card {
+            text-align: center;
+            padding: var(--spacing-md);
+        }
+
+        .record-card i {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .record-card .number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        /* Achievable Section */
+        .achievable {
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), 
+                        url('https://images.unsplash.com/photo-1499750310107-5fef28a66643?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .achievable-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        /* Course Structure */
+        .course-blocks {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+        }
+
+        .course-block {
+            padding: var(--spacing-md);
+        }
+
+        .block-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: var(--spacing-md);
+            color: var(--primary);
+        }
+
+        .block-number {
+            background-color: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: var(--spacing-sm);
+            font-weight: 800;
+        }
+
+        .lessons-list {
+            list-style: none;
+        }
+
+        .lessons-list li {
+            padding: var(--spacing-xs) 0;
+            border-bottom: 1px solid var(--light-gray);
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .lessons-list li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        /* Results Section */
+        .results {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .results h2 {
+            color: white;
+        }
+
+        .results h2::after {
+            background: var(--accent);
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+        }
+
+        .result-card {
+            text-align: center;
+            padding: var(--spacing-md);
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .result-card i {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        /* Bonuses Section */
+        .bonuses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+        }
+
+        .bonus-card {
+            text-align: center;
+            padding: var(--spacing-md);
+        }
+
+        .bonus-icon {
+            width: 70px;
+            height: 70px;
+            background-color: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--spacing-md);
+            color: white;
+            font-size: 1.8rem;
+        }
+
+        /* Pricing Section */
+        .pricing-cards {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+        }
+
+        .pricing-card {
+            flex: 1;
+            min-width: 300px;
+            max-width: 350px;
+            padding: var(--spacing-lg) var(--spacing-md);
+            text-align: center;
+            border-radius: var(--radius);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card.featured {
+            transform: scale(1.05);
+            border: 2px solid var(--accent);
+        }
+
+        .pricing-card.featured .pricing-badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--accent);
+            color: white;
+            padding: 8px 20px;
+            font-weight: 600;
+            border-bottom-left-radius: var(--radius);
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: var(--spacing-md) 0;
+        }
+
+        .price-featured {
+            color: var(--accent);
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: var(--spacing-md) 0;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            padding: 8px 0;
+            border-bottom: 1px solid var(--light-gray);
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .pricing-features li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(rgba(26, 54, 93, 0.9), rgba(26, 54, 93, 0.9)), 
+                        url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+        }
+
+        .cta h2 {
+            color: white;
+        }
+
+        .cta h2::after {
+            background: var(--accent);
+        }
+
+        /* Contact Form */
+        .contact-form {
+            max-width: 600px;
+            margin: var(--spacing-lg) auto 0;
+            background: white;
+            padding: var(--spacing-lg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 54, 93, 0.1);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: var(--spacing-md) 0;
+            margin-top: var(--spacing-xl);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 3rem;
+            }
+            
+            h2 {
+                font-size: 2.4rem;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .records-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .pricing-cards {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .pricing-card.featured {
+                transform: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            section {
+                padding: var(--spacing-lg) 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .course-blocks {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Eslab qolish sirlari</h1>
+            <p class="hero-subtitle">Dunyoning eng yaxshi mnemonistlarining rekordlarini oching va o'z xotirangizni 10 barobar kuchaytiring</p>
+            
+            <div class="records-list">
+                <div class="record-item">
+                    <span class="record-number">5 minutda 616 ta raqam</span>
+                </div>
+                <div class="record-item">
+                    <span class="record-number">5 minutda 154 ta tarixiy sana</span>
+                </div>
+                <div class="record-item">
+                    <span class="record-number">1 kunda 3000 ta xorijiy so'z</span>
+                </div>
+                <div class="record-item">
+                    <span class="record-number">12 soniyada speed cards</span>
+                </div>
+            </div>
+            
+            <p>Bu dunyo rekordlari - ammo ularga erishish mumkin! Har bir insonda super xotira salohiyati yashiringan. Siz ham o'zingizni hayratda qoldiradigan natijalarga erisha olasiz.</p>
+            
+            <a href="#kursga-yozilish" class="btn">HOZIR BOSHLASH</a>
+        </div>
+    </section>
+
+    <!-- Records Grid Section -->
+    <section>
+        <div class="container">
+            <h2>Jahon Mnemonistlari Rekordlari</h2>
+            <div class="records-grid">
+                <div class="card record-card">
+                    <i class="fas fa-hourglass-half"></i>
+                    <div class="number">4620</div>
+                    <p>1 soatda yodlangan raqamlar</p>
+                </div>
+                <div class="card record-card">
+                    <i class="fas fa-binary"></i>
+                    <div class="number">7485</div>
+                    <p>30 minutda yodlangan ikkilik sanoq tizimidagi raqamlar</p>
+                </div>
+                <div class="card record-card">
+                    <i class="fas fa-font"></i>
+                    <div class="number">335</div>
+                    <p>15 minutda yodlangan tasodifiy so'zlar</p>
+                </div>
+                <div class="card record-card">
+                    <i class="fas fa-user-friends"></i>
+                    <div class="number">224</div>
+                    <p>15 minutda yodlangan yuz va ismlar</p>
+                </div>
+                <div class="card record-card">
+                    <i class="fas fa-layer-group"></i>
+                    <div class="number">2530</div>
+                    <p>1 soatda yodlangan kartalar</p>
+                </div>
+                <div class="card record-card">
+                    <i class="fas fa-shapes"></i>
+                    <div class="number">1048</div>
+                    <p>15 minutda yodlangan mavhum rasmlar</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievable Section -->
+    <section class="achievable">
+        <div class="container">
+            <div class="achievable-content">
+                <h2>Siz ham shunday natijaga erisha olasiz</h2>
+                <p>Har bir insonning miyasi aynan shunday qurilganki, u g'ayrioddiy miqdordagi ma'lumotlarni saqlash qobiliyatiga ega. Muammo - bu qobiliyatdan qanday foydalanishni bilmaslikda.</p>
+                <p>"Eslab qolish sirlari" kursi sizga miyangizning haqiqiy salohiyatini ochib beradi. Siz nafaqat bu rekordlarga erishishga tayyor bo'lasiz, balki kundalik hayotingizda xotiradan foydalanishda ham mutlaqo yangi darajaga chiqasiz.</p>
+                <p>Kursda o'rgatiladigan texnikalar sizga har qanday ma'lumotni tez, oson va uzoq muddatli eslab qolish imkoniyatini beradi.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Structure -->
+    <section>
+        <div class="container">
+            <h2>Kurs 6 ta blokdan iborat, 6 hafta, 30 ta dars</h2>
+            <div class="course-blocks">
+                <!-- Block 1 -->
+                <div class="card course-block">
+                    <div class="block-title">
+                        <div class="block-number">1</div>
+                        <h3>Miya mexanizmlari</h3>
+                    </div>
+                    <ul class="lessons-list">
+                        <li>Mnemonikaga kirish</li>
+                        <li>Xotira qanday ishlaydi</li>
+                        <li>Diqqat, fokus va dangasalik</li>
+                        <li>Odat shakllantirish</li>
+                        <li>Rejalashtirish</li>
+                    </ul>
+                </div>
+                
+                <!-- Block 2 -->
+                <div class="card course-block">
+                    <div class="block-title">
+                        <div class="block-number">2</div>
+                        <h3>Lokatsiyalar va obrazlar</h3>
+                    </div>
+                    <ul class="lessons-list">
+                        <li>Zanjir usuli</li>
+                        <li>Lokatsiyalar usuli</li>
+                        <li>LOKI qurish qoidalari</li>
+                        <li>Mavhum so'zlar</li>
+                        <li>LOKI tezlashtirish</li>
+                    </ul>
+                </div>
+                
+                <!-- Block 3 -->
+                <div class="card course-block">
+                    <div class="block-title">
+                        <div class="block-number">3</div>
+                        <h3>Raqamlar va Major tizimi</h3>
+                    </div>
+                    <ul class="lessons-list">
+                        <li>Major tizimini tuzish</li>
+                        <li>Major + LOKI</li>
+                        <li>Miya mashqi</li>
+                        <li>POA tizimi</li>
+                        <li>Sanalar va faktlar</li>
+                    </ul>
+                </div>
+                
+                <!-- Block 4 -->
+                <div class="card course-block">
+                    <div class="block-title">
+                        <div class="block-number">4</div>
+                        <h3>Xorijiy so'zlar</h3>
+                    </div>
+                    <ul class="lessons-list">
+                        <li>TOG usuli</li>
+                        <li>Obraz topish mashqlari</li>
+                        <li>Flesh cards</li>
+                        <li>Murakkab so'zlar</li>
+                        <li>Takrorlash texnikasi</li>
+                    </ul>
+                </div>
+                
+                <!-- Block 5 -->
+                <div class="card course-block">
+                    <div class="block-title">
+                        <div class="block-number">5</div>
+                        <h3>Matnlar, she'rlar va yuz-ismlar</h3>
+                    </div>
+                    <ul class="lessons-list">
+                        <li>Matn yodlash</li>
+                        <li>Kalit so'zlar</li>
+                        <li>Terminlar</li>
+                        <li>She'r yodlash</li>
+                        <li>JOG usuli</li>
+                    </ul>
+                </div>
+                
+                <!-- Block 6 -->
+                <div class="card course-block">
+                    <div class="block-title">
+                        <div class="block-number">6</div>
+                        <h3>Testlar va nutq</h3>
+                    </div>
+                    <ul class="lessons-list">
+                        <li>Testlar yodlash</li>
+                        <li>Formulalar</li>
+                        <li>Imtihon mindseti</li>
+                        <li>Nutq yodlash</li>
+                        <li>Xulosa</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results">
+        <div class="container">
+            <h2>Kursdan keyin siz nimalarga qodir bo'lasiz</h2>
+            <div class="results-grid">
+                <div class="result-card">
+                    <i class="fas fa-brain"></i>
+                    <h3>Xotirani 10 barobar kuchaytirish</h3>
+                    <p>Har qanday ma'lumotni eslab qolish tezligi va miqdori oshadi</p>
+                </div>
+                <div class="result-card">
+                    <i class="fas fa-language"></i>
+                    <h3>Chet tili so'zlarini tez yodlash</h3>
+                    <p>Bir kunda yuzlab yangi so'zlarni osonlikcha o'rganish</p>
+                </div>
+                <div class="result-card">
+                    <i class="fas fa-calculator"></i>
+                    <h3>Raqam yodlash mashinasiga aylanish</h3>
+                    <p>Telefon raqamlari, sanalar, formulalarni bir ko'rishda yod olish</p>
+                </div>
+                <div class="result-card">
+                    <i class="fas fa-microphone"></i>
+                    <h3>Nutqlarni yodlash</h3>
+                    <p>Uzun nutqlarni yodlab olish va suhbatlarni eslab qolish</p>
+                </div>
+                <div class="result-card">
+                    <i class="fas fa-bullseye"></i>
+                    <h3>Super fokus</h3>
+                    <p>Diqqatni jamlash va saqlash qobiliyatini oshirish</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bonuses Section -->
+    <section>
+        <div class="container">
+            <h2>7 Qo'shimcha Bonus</h2>
+            <div class="bonuses-grid">
+                <div class="card bonus-card">
+                    <div class="bonus-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>Mnemonist kuratorlar</h3>
+                    <p>Shaxsiy kuratorlar tomonidan dars jarayonida yordam va maslahatlar</p>
+                </div>
+                <div class="card bonus-card">
+                    <div class="bonus-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>7 ta jonli efir</h3>
+                    <p>Savollaringizga javob olish va amaliy mashqlar uchun jonli darslar</p>
+                </div>
+                <div class="card bonus-card">
+                    <div class="bonus-icon">
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <h3>50 ta foydali kanallar</h3>
+                    <p>Xotirangizni rivojlantirish uchun eng yaxshi onlayn resurslar ro'yxati</p>
+                </div>
+                <div class="card bonus-card">
+                    <div class="bonus-icon">
+                        <i class="fas fa-headphones"></i>
+                    </div>
+                    <h3>Audio kutubxona</h3>
+                    <p>Mashqlar, meditatsiyalar va eslab qolish texnikalari audiolari</p>
+                </div>
+                <div class="card bonus-card">
+                    <div class="bonus-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Raqam yodlash dasturi</h3>
+                    <p>Raqam yodlash ko'nikmalaringizni oshirish uchun maxsus dastur</p>
+                </div>
+                <div class="card bonus-card">
+                    <div class="bonus-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Self study English 0 → C1</h3>
+                    <p>Oxford Navigate asosida mustaqil chet tilini o'rganish metodikasi</p>
+                </div>
+                <div class="card bonus-card">
+                    <div class="bonus-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>AI dan to'g'ri foydalanish</h3>
+                    <p>Sun'iy intellekt yordamida o'qish va eslab qolishni optimallashtirish</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section>
+        <div class="container">
+            <h2>Kurs Narxlari</h2>
+            <div class="pricing-cards">
+                <!-- Mustaqil Tariff -->
+                <div class="card pricing-card">
+                    <h3>Mustaqil</h3>
+                    <div class="price">249,000 so'm</div>
+                    <ul class="pricing-features">
+                        <li>30 ta video dars</li>
+                        <li>6 ta amaliy blok</li>
+                        <li>Boshlang'ich testlar</li>
+                        <li>Yakuniy sertifikat</li>
+                    </ul>
+                    <a href="#kursga-yozilish" class="btn">HOZIR RO'YXATDAN O'TISH</a>
+                </div>
+                
+                <!-- Premium Tariff -->
+                <div class="card pricing-card featured">
+                    <div class="pricing-badge">Eng mashhur</div>
+                    <h3>Premium</h3>
+                    <div class="price price-featured">349,000 so'm</div>
+                    <ul class="pricing-features">
+                        <li>Mustaqil paketdagi barchasi</li>
+                        <li>7 ta bonus modul</li>
+                        <li>Shaxsiy kurator</li>
+                        <li>Jonli efirlar</li>
+                        <li>Audio kutubxona</li>
+                        <li>Raqam yodlash dasturi</li>
+                    </ul>
+                    <a href="#kursga-yozilish" class="btn">HOZIR RO'YXATDAN O'TISH</a>
+                </div>
+                
+                <!-- VIP Tariff -->
+                <div class="card pricing-card">
+                    <h3>VIP</h3>
+                    <div class="price">449,000 so'm</div>
+                    <ul class="pricing-features">
+                        <li>Premium paketdagi barchasi</li>
+                        <li>Shaxsiy murabbiylik</li>
+                        <li>1 oylik individual dastur</li>
+                        <li>Cheksiz konsultatsiyalar</li>
+                        <li>Maxsus imtihon tayyorlov</li>
+                        <li>AI dan foydalanish kursi</li>
+                    </ul>
+                    <a href="#kursga-yozilish" class="btn">HOZIR RO'YXATDAN O'TISH</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Hayotingizni o'zgartirishga tayyormisiz?</h2>
+            <p>Kursda qatnashib, siz nafaqat xotirangizni kuchaytirasiz, balki o'qish, ishlash va kundalik hayotingizda ham sezilarli yutuqlarga erishasiz.</p>
+            <p>Cheklangan vaqt taklifi: Bugun ro'yxatdan o'tgan har bir o'quvchi uchun qo'shimcha 2 bonus modul bepul!</p>
+            <a href="#kursga-yozilish" class="btn">HOZIR BOSHLASH</a>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section id="kursga-yozilish">
+        <div class="container">
+            <h2>Kursga yozilish</h2>
+            <div class="contact-form">
+                <form id="registrationForm">
+                    <div class="form-group">
+                        <label for="name">Ismingiz</label>
+                        <input type="text" id="name" class="form-control" placeholder="Ism familiyangiz" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Telefon raqamingiz</label>
+                        <input type="tel" id="phone" class="form-control" placeholder="+998 (XX) XXX-XX-XX" required>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">KURSGA YOZILISH</button>
+                </form>
+                <p class="text-center" style="margin-top: var(--spacing-md); font-size: 0.9rem; color: var(--gray);">Sizning ma'lumotlaringiz maxfiylik kafolati ostida. Hech qanday spam yoki keraksiz xabarlar yuborilmaydi.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 "Eslab qolish sirlari" Mnemonika Kursi. Barcha huquqlar himoyalangan.</p>
+            <p>Aloqalar: +998 (XX) XXX-XX-XX | info@eslabqolish.uz</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            
+            // Bu yerda ma'lumotlarni serverga yuborish logikasi bo'lishi mumkin
+            // Hozircha oddiy tasdiq xabari chiqaramiz
+            
+            alert(`Tabriklaymiz, ${name}! Siz muvaffaqiyatli ro'yxatdan o'tdingiz.\nTez orada siz bilan ${phone} raqami orqali bog'lanamiz.`);
+            
+            // Formani tozalash
+            document.getElementById('registrationForm').reset();
+            
+            // Kurs narxlari bo'limiga o'tish
+            document.querySelector('.pricing-cards').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>

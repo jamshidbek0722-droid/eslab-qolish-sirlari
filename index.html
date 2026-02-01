@@ -886,29 +886,44 @@
     <!-- Footer -->
     <footer>
         <div class="container">
-            <p>&copy; 2023 "Eslab qolish sirlari" Mnemonika Kursi. Barcha huquqlar himoyalangan.</p>
-            <p>Aloqalar: +998 (XX) XXX-XX-XX | info@eslabqolish.uz</p>
+            <p>&copy; 2026 "Eslab qolish sirlari" Mnemonika Kursi. Barcha huquqlar himoyalangan.</p>
+            <p>Aloqalar: +998 (93) 507-34-72 | info@eslabqolish.uz</p>
         </div>
     </footer>
 
-    <script>
-        document.getElementById('registrationForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            const name = document.getElementById('name').value;
-            const phone = document.getElementById('phone').value;
-            
-            // Bu yerda ma'lumotlarni serverga yuborish logikasi bo'lishi mumkin
-            // Hozircha oddiy tasdiq xabari chiqaramiz
-            
-            alert(`Tabriklaymiz, ${name}! Siz muvaffaqiyatli ro'yxatdan o'tdingiz.\nTez orada siz bilan ${phone} raqami orqali bog'lanamiz.`);
-            
-            // Formani tozalash
+<script>
+document.getElementById('registrationForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('name').value;
+    const phone = document.getElementById('phone').value;
+
+    fetch('https://formspree.io/f/mrelpeqv', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            name: name,
+            phone: phone,
+            date: new Date().toLocaleString(),
+            _subject: 'Yangi kurs arizasi!'
+        })
+    })
+    .then(response => {
+        if (response.ok) {
+            alert("Tabriklaymiz, " + name + "! Siz muvaffaqiyatli ro'yxatdan o'tdingiz.\nTez orada siz bilan " + phone + " raqami orqali bog'lanamiz.");
             document.getElementById('registrationForm').reset();
-            
-            // Kurs narxlari bo'limiga o'tish
             document.querySelector('.pricing-cards').scrollIntoView({ behavior: 'smooth' });
-        });
-    </script>
+        } else {
+            alert('Xatolik yuz berdi, iltimos keyinroq urinib ko\'ring.');
+        }
+    })
+    .catch(error => {
+        console.error('Xatolik:', error);
+        alert('Internet aloqasi bilan muammo bor.');
+    });
+});
+</script>
 </body>
+
 </html>

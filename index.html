@@ -657,28 +657,28 @@
             <div class="benefits-grid">
                 <div class="card benefit-card">
                     <div class="benefit-icon">🚀</div>
-                    <h3 style="color:#000; font-size:22px; font-weight:700; margin-bottom:8px;">Xotira 10 barobar</h3>
-                    <p style="color:#000; font-size:22px; font-weight:700; margin-bottom:8px;">Xotirangizni 10 barobarga kuchaytirasiz</p>
+                    <h3>Xotira 10 barobar</h3>
+                    <p>Xotirangizni 10 barobarga kuchaytirasiz</p>
                 </div>
                 <div class="card benefit-card">
                     <div class="benefit-icon">🎯</div>
-                    <h3 style="color:#000; font-size:22px; font-weight:700; margin-bottom:8px;">Super diqqat</h3>
-                    <p style="color:#000; font-size:22px; font-weight:700; margin-bottom:8px;">Chalg'imasdan va davomli ishlay olasiz</p>
+                    <h3>Super diqqat</h3>
+                    <p>Chalg'imasdan va davomli ishlay olasiz</p>
                 </div>
                 <div class="card benefit-card">
                     <div class="benefit-icon">🗣️</div>
-                    <h3 style="color:#000; font-size:22px; font-weight:700; margin-bottom:8px;">Chet tillari so'zlari</h3>
-                    <p style="color:#000; font-size:22px; font-weight:700; margin-bottom:8px;">O'zingiz istagancha so'zlarni eslab qola olasiz</p>
+                    <h3>Chet tillari so'zlari</h3>
+                    <p>O'zingiz istagancha so'zlarni eslab qola olasiz</p>
                 </div>
                 <div class="card benefit-card">
                     <div class="benefit-icon">🧮</div>
-                    <h3 style="color:#000; font-size:22px; font-weight:700; margin-bottom:8px;">Raqam yodlash mashinasi</h3>
-                    <p style="color:#000; font-size:22px; font-weight:700; margin-bottom:8px;">Raqam yodlab qoluvchi mashinaga aylanasiz</p>
+                    <h3>Raqam yodlash mashinasi</h3>
+                    <p>Raqam yodlab qoluvchi mashinaga aylanasiz</p>
                 </div>
                 <div class="card benefit-card">
                     <div class="benefit-icon">🎤</div>
-                    <h3 style="color:#000; font-size:22px; font-weight:700; margin-bottom:8px;">Nutqlarni yodlash</h3>
-                    <p style="color:#000; font-size:22px; font-weight:700; margin-bottom:8px;">Nutqlarni ham eslab qola olasiz</p>
+                    <h3>Nutqlarni yodlash</h3>
+                    <p>Nutqlarni ham eslab qola olasiz</p>
                 </div>
             </div>
         </div>
@@ -860,5 +860,174 @@
 
                 <!-- VIP -->
                 <div class="card price-card">
-                    <div style="margin-bottom: 20
+                    <div style="margin-bottom: 20px;">
+                        <h3 style="color: var(--primary);">⚡️ VIP</h3>
+                        <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 10px;">
+                            <span style="text-decoration: line-through; color: var(--text-light); font-size: 1rem;">$156</span>
+                            <span style="background: var(--accent); color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.9rem; font-weight: 600;">-70%</span>
+                        </div>
+                    </div>
+                    <div class="price-amount">$47</div>
+                    
+                    <ul class="price-features">
+                        <li><i class="fas fa-check"></i> Premium paketdagi barchasi</li>
+                        <li><i class="fas fa-check"></i> Self study English 0→C1</li>
+                        <li><i class="fas fa-check"></i> 6 oy barcha savollarga javob</li>
+                        <li><i class="fas fa-check"></i> Shaxsiy murabbiylik</li>
+                        <li><i class="fas fa-check"></i> Cheksiz konsultatsiyalar</li>
+                        <li><i class="fas fa-check"></i> Maxsus imtihon tayyorlov</li>
+                    </ul>
+                    
+                    <a href="#kursga-yozilish" class="btn">Tanlash</a>
+                </div>
+            </div>
+        </div>
+    </section>
 
+    <!-- ===== ALOQA SECTION ===== -->
+    <section id="kursga-yozilish" style="background: var(--bg-light);">
+        <div class="container">
+            <h2 class="section-title">Kursga yozilish</h2>
+            <p class="section-subtitle">Formani to'ldiring, biz siz bilan bog'lanamiz</p>
+            
+            <div class="contact-form">
+                <form id="applicationForm" action="https://formspree.io/f/mrelpeqv" method="POST">
+                    <div class="form-group">
+                        <label for="fullName"><i class="fas fa-user"></i> Ism familiya *</label>
+                        <input type="text" id="fullName" name="fullName" class="form-control" placeholder="Aliyev Ali" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phoneNumber"><i class="fas fa-phone"></i> Telefon raqam *</label>
+                        <input type="tel" id="phoneNumber" name="phoneNumber" class="form-control" placeholder="901234567" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="userEmail"><i class="fas fa-envelope"></i> Email manzil</label>
+                        <input type="email" id="userEmail" name="userEmail" class="form-control" placeholder="ali@example.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="courseType"><i class="fas fa-graduation-cap"></i> Kurs turi *</label>
+                        <select id="courseType" name="courseType" class="form-control" required>
+                            <option value="">Tanlang</option>
+                            <option value="mustaqil">🔥 Mustaqil - $27</option>
+                            <option value="premium">💥 Premium - $37</option>
+                            <option value="vip">⚡️ VIP - $47</option>
+                        </select>
+                    </div>
+                    
+                    <input type="hidden" name="_subject" value="Yangi kurs arizasi!">
+                    <input type="text" name="_gotcha" style="display:none">
+                    
+                    <button type="submit" class="btn btn-secondary" style="width: 100%;">
+                        <i class="fas fa-paper-plane"></i> Arizani yuborish
+                    </button>
+                    
+                    <p style="text-align: center; margin-top: 20px; color: var(--text-light); font-size: 0.9rem;">
+                        <i class="fas fa-shield-alt"></i> Ma'lumotlaringiz maxfiylik kafolati ostida.
+                        Spam yoki keraksiz xabarlar yuborilmaydi.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div style="margin-bottom: 40px;">
+                <h3 style="color: white; margin-bottom: 20px;">MindUP Academy</h3>
+                <p style="opacity: 0.8; margin-bottom: 5px;">Eslab qolish sirlari 1.0 PRO</p>
+                <p style="opacity: 0.8; margin-bottom: 5px;">Mnemonika bo'yicha professional kurs</p>
+            </div>
+            
+            <div style="margin-bottom: 40px;">
+                <h4 style="color: white; margin-bottom: 15px;">Kontakt</h4>
+                <p style="opacity: 0.8; margin-bottom: 10px;"><i class="fas fa-phone"></i> +998 (93) 507-34-72</p>
+                <p style="opacity: 0.8; margin-bottom: 10px;"><i class="fas fa-envelope"></i> info@eslabqolish.uz</p>
+                <p style="opacity: 0.8; margin-bottom: 10px;"><i class="fas fa-user"></i> Jamshid Erkinov</p>
+            </div>
+            
+            <div style="border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 25px;">
+                <p style="opacity: 0.7; margin-bottom: 5px;">&copy; 2024 "Eslab qolish sirlari 1.0 PRO". Barcha huquqlar himoyalangan.</p>
+                <p style="opacity: 0.7;">MindUP Academy tomonidan taqdim etiladi</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Formani yuborish
+        document.getElementById('applicationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Telefon raqamini tekshirish va formatlash
+            const phoneInput = document.getElementById('phoneNumber');
+            let phone = phoneInput.value.replace(/\D/g, '');
+            
+            if (phone.length !== 9) {
+                alert('Iltimos, 9 ta raqam kiriting (masalan: 901234567)');
+                phoneInput.focus();
+                return;
+            }
+            
+            // Telefonni formatlash
+            phoneInput.value = '+998 ' + phone;
+            
+            // Formspree ga yuborish
+            const form = this;
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Yuborilmoqda...';
+            submitBtn.disabled = true;
+            
+            // Formspree ga yuborish
+            fetch(form.action, {
+                method: 'POST',
+                body: new FormData(form),
+                headers: {
+                    'Accept': 'application/json'
+                }
+            })
+            .then(response => {
+                if (response.ok) {
+                    alert('✅ Tabriklaymiz! Siz muvaffaqiyatli ro\'yxatdan o\'tdingiz.\nTez orada siz bilan bog\'lanamiz.');
+                    form.reset();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                    alert('❌ Xatolik yuz berdi. Iltimos, qayta urinib ko\'ring.');
+                }
+            })
+            .catch(error => {
+                alert('❌ Internet aloqasi bilan muammo. Iltimos, keyinroq urinib ko\'ring.');
+            })
+            .finally(() => {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                phoneInput.value = phone; // Formatni qaytarish
+            });
+        });
+        
+        // Kurs turi o'zgarganda narxni ko'rsatish
+        document.getElementById('courseType').addEventListener('change', function() {
+            const prices = {
+                'mustaqil': '$27',
+                'premium': '$37', 
+                'vip': '$47'
+            };
+            
+            if (this.value && prices[this.value]) {
+                // Alert yoki narxni ko'rsatish
+                console.log('Tanlangan kurs narxi:', prices[this.value]);
+            }
+        });
+        
+        // Simple mobile menu
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🎓 Eslab qolish sirlari 1.0 PRO - Tayyor!');
+            console.log('📧 Ma\'lumotlar Formspree orqali saqlanadi');
+        });
+    </script>
+</body>
+</html>
